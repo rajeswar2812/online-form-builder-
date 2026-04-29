@@ -1,0 +1,655 @@
+﻿/**
+ * App CSS - Global Styles and Component Styles
+ * Dark theme with glassmorphism design system
+ * Colors: Dark blue backgrounds, light purple/cyan accents
+ */
+
+/* Root color scheme and typography settings */
+:root {
+  color-scheme: dark;
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI Emoji", sans-serif;
+  font-size: 16px;
+  background: #05060f;
+  color: #eef2ff;
+}
+
+/* Universal box sizing */
+* {
+  box-sizing: border-box;
+}
+
+/* Smooth scrolling behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Body styles: Background gradients for premium look */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, rgba(47, 112, 255, 0.18), transparent 26%),
+    radial-gradient(circle at bottom right, rgba(102, 255, 248, 0.12), transparent 18%),
+    linear-gradient(180deg, #090b16 0%, #02030a 100%);
+  color: #eef2ff;
+}
+
+/* Root element should fill viewport */
+#root {
+  min-height: 100vh;
+}
+
+/* App Shell: Main container for entire app */
+.app-shell {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background Overlay: Fixed gradients for visual depth */
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.08), transparent 18%),
+    radial-gradient(circle at 80% 15%, rgba(0, 214, 255, 0.12), transparent 18%),
+    linear-gradient(135deg, rgba(9, 12, 25, 0.8), rgba(4, 6, 18, 0.95));
+  pointer-events: none;
+}
+
+/* Navigation Bar: Sticky header with glassmorphism effect */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  backdrop-filter: blur(20px);
+  background: rgba(5, 8, 20, 0.75);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Brand Section: Logo and app title */
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  color: #f7f8ff;
+  text-decoration: none;
+}
+
+.brand-link h1 {
+  margin: 0;
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
+}
+
+.brand-link p {
+  margin: 0.15rem 0 0;
+  color: rgba(238, 242, 255, 0.72);
+  font-size: 0.9rem;
+}
+
+/* Brand Logo/Mark: Gradient badge */
+.brand-mark {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #7c5cff 0%, #00d6ff 100%);
+  font-weight: 900;
+  color: #fff;
+  box-shadow: 0 20px 50px rgba(124, 92, 255, 0.28);
+}
+
+/* Navigation Links */
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+/* Navigation Link Style */
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  text-decoration: none;
+  color: rgba(238, 242, 255, 0.8);
+  font-size: 0.94rem;
+  transition: all 0.25s ease;
+}
+
+/* Active Navigation Link */
+.nav-link:hover,
+.nav-link.active {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+}
+
+.nav-icon {
+  display: grid;
+  place-items: center;
+}
+
+/* Page Content Container: Main content area after navbar */
+.page-content {
+  position: relative;
+  z-index: 1;
+  padding: 2rem 1.5rem 4rem;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* Glass Card: Glassmorphism container style */
+.glass-card {
+  background: rgba(10, 15, 35, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(22px);
+  border-radius: 28px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+}
+
+/* Soft Card: Variation with lighter background for nested elements */
+.soft-card {
+  background: rgba(15, 23, 45, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Button Base Styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: none;
+  border-radius: 14px;
+  padding: 0.95rem 1.4rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+/* Button Hover: Lift and shadow effect */
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+/* Primary Button: Gradient with cyan glow */
+.btn-primary {
+  background: linear-gradient(135deg, #6f5dff, #2dc3ff);
+  color: #fff;
+  box-shadow: 0 18px 32px rgba(45, 195, 255, 0.18);
+}
+
+/* Secondary Button: Semi-transparent white */
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #eef2ff;
+}
+
+/* Outline Button: Border-only style */
+.btn-outline {
+  background: transparent;
+  color: #eef2ff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* Disabled Button State */
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Icon Button: Small square button for actions like delete */
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+/* Icon Button Hover: Brightened background and lift effect */
+.icon-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+/* Hero Section: 2-column layout for main landing area */
+.hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: stretch;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding: 2rem;
+}
+
+/* Hero Copy: Main copy column with heading and CTAs */
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.2rem;
+}
+
+/* Eyebrow Text: Small uppercase label for context */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #b6c4ff;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Main Heading: Responsive, clamped font size */
+.hero-copy h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 4vw, 4.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+}
+
+.hero-copy p {
+  margin: 0;
+  max-width: 640px;
+  color: rgba(238, 242, 255, 0.78);
+  line-height: 1.8;
+}
+
+/* Hero actions: Button container with flex layout */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Hero Panel: Right side panel section */
+.hero-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* Hero Panel Inner: Content container */
+.hero-panel-inner {
+  width: 100%;
+}
+
+/* Panel Label: Cyan-colored badge in panel */
+.panel-label {
+  display: inline-flex;
+  margin-bottom: 1rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(45, 195, 255, 0.12);
+  color: #8ce0ff;
+  font-size: 0.86rem;
+}
+
+.hero-panel h2 {
+  margin: 0 0 1rem;
+  font-size: 1.95rem;
+}
+
+.panel-copy {
+  margin: 0;
+  color: rgba(238, 242, 255, 0.82);
+  line-height: 1.75;
+}
+
+/* Feature Grid: 3-column layout for feature cards */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+/* Feature Card: Individual feature showcase */
+.feature-card {
+  padding: 1.75rem;
+  border-radius: 28px;
+  background: rgba(13, 20, 36, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
+}
+
+/* Feature Icon: Colored badge for each feature */
+.feature-icon {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  margin-bottom: 1.2rem;
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+/* Color Variants: Blue gradient accent */
+.accent-blue {
+  background: linear-gradient(135deg, rgba(92, 112, 255, 0.9), rgba(45, 195, 255, 0.18));
+}
+
+/* Color Variants: Purple gradient accent */
+.accent-purple {
+  background: linear-gradient(135deg, rgba(156, 90, 255, 0.88), rgba(191, 126, 255, 0.24));
+}
+
+/* Color Variants: Teal gradient accent */
+.accent-teal {
+  background: linear-gradient(135deg, rgba(47, 255, 220, 0.9), rgba(159, 255, 242, 0.22));
+}
+
+.feature-card h3 {
+  margin: 0 0 0.9rem;
+}
+
+.feature-card p {
+  margin: 0;
+  color: rgba(238, 242, 255, 0.75);
+  line-height: 1.75;
+}
+
+/* Page Grid: Main/sidebar layout (main content on left, sidebar on right) */
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr);
+  gap: 1.5rem;
+}
+
+/* Page Section Panels: Standard padding for main sections */
+.form-panel,
+.preview-panel,
+.fill-page,
+.responses-page {
+  padding: 2rem;
+}
+
+/* Section Header: Top section with title and description */
+.section-header {
+  margin-bottom: 1.8rem;
+}
+
+.section-header.small h3 {
+  margin: 0.55rem 0 0;
+}
+
+.section-header .eyebrow {
+  margin-bottom: 1rem;
+}
+
+.section-header h2,
+.section-header h3 {
+  margin: 0;
+  font-size: 1.95rem;
+}
+
+.section-header p {
+  margin: 0.85rem 0 0;
+  color: rgba(238, 242, 255, 0.74);
+  line-height: 1.75;
+}
+
+.form-group {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.3rem;
+}
+
+.form-group label {
+  color: rgba(238, 242, 255, 0.8);
+  font-size: 0.95rem;
+}
+
+/* Input Field Base Styles */
+.input-field {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #eef2ff;
+  padding: 0.95rem 1rem;
+  outline: none;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+/* Input Focus State: Cyan border and lift */
+.input-field:hover,
+.input-field:focus {
+  border-color: rgba(45, 195, 255, 0.55);
+  transform: translateY(-1px);
+}
+
+/* Input Placeholder Text */
+.input-field::placeholder {
+  color: rgba(238, 242, 255, 0.42);
+}
+
+/* Textarea Variant: Taller with vertical resizing */
+.input-field.textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+/* Disabled Input: Reduced opacity */
+.input-field.disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+/* Field List: Container for all form fields */
+.field-list {
+  display: grid;
+  gap: 1rem;
+}
+
+/* Field Row: Single form field with label, type, delete button */
+.field-row {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr auto;
+  gap: 1rem;
+  align-items: end;
+  padding: 1.25rem;
+}
+
+.field-row-main {
+  display: grid;
+  gap: 0.7rem;
+}
+
+/* Form Actions: Bottom buttons container */
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 1.2rem;
+}
+
+/* Result Banner: Success message after form save */
+.result-banner {
+  margin-top: 1.8rem;
+  padding: 1.25rem 1.35rem;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Result Actions: Buttons in success banner */
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.preview-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.preview-copy {
+  margin-top: 1.5rem;
+  color: rgba(238, 242, 255, 0.72);
+  line-height: 1.8;
+}
+
+/* Empty State & Success Panel Shared Styles */
+.empty-state,
+.success-panel {
+  padding: 1.8rem;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(238, 242, 255, 0.86);
+}
+
+.empty-state h3,
+.success-panel h3 {
+  margin-top: 0;
+}
+
+.empty-state p,
+.success-panel p {
+  margin: 0.9rem 0 0;
+  line-height: 1.75;
+}
+
+/* Success Panel: Grid layout for content */
+.success-panel {
+  display: grid;
+  gap: 1rem;
+}
+
+/* Response Header: Top bar with count and nav */
+.response-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+/* Response Count: Display number of submissions */
+.response-count {
+  font-size: 1rem;
+  color: #8ce0ff;
+  font-weight: 600;
+}
+
+/* Response Grid: 2-column layout for response cards */
+.response-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/* Response Card: Individual response container */
+.response-card {
+  padding: 1.4rem;
+}
+
+/* Response Card Title: Header with response ID */
+.response-card-title {
+  margin-bottom: 1rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* Response Values: Container for all field answers */
+.response-values {
+  display: grid;
+  gap: 0.85rem;
+}
+
+/* Response Item: Individual field/answer pair */
+.response-item {
+  display: grid;
+  gap: 0.35rem;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.95rem 1rem;
+  border-radius: 18px;
+}
+
+/* Response Key: Field name/label */
+.response-key {
+  font-size: 0.9rem;
+  color: rgba(238, 242, 255, 0.78);
+}
+
+/* Response Value: Field answer value */
+.response-value {
+  color: #f8fbff;
+  font-weight: 600;
+}
+
+/* Empty Illustration: Large icon in empty state */
+.empty-illustration {
+  width: 3rem;
+  height: 3rem;
+  color: rgba(45, 195, 255, 0.9);
+  margin-bottom: 1rem;
+}
+
+/* Responsive Design: Tablet Breakpoint (≤980px) */
+@media (max-width: 980px) {
+  .hero,
+  .page-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .response-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Responsive Design: Mobile Breakpoint (≤640px) */
+@media (max-width: 640px) {
+  .site-nav {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nav-links {
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 1.5rem;
+  }
+
+  .page-content {
+    padding: 1.25rem;
+  }
+
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
